@@ -1,4 +1,4 @@
-Q1
+/*Q1*/
 CREATE TABLE departments (
   department_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(20) NOT NULL,
@@ -6,28 +6,28 @@ CREATE TABLE departments (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
   );
 
-  Q2
+  /*Q2*/
 ALTER TABLE people
 ADD department_id INT UNSIGNED NULL AFTER email;
 
-Q3-1
+/*Q3-1*/
 INSERT INTO departments (name) VALUES ('営業'), ('開発'), ('経理'), ('人事'), ('情報システム');
 
-Q3-2
-INSERT INTO people (name, email, department_id)
+/*Q3-2*/
+INSERT INTO people (name, email, department_id, age, gender)
 VALUES
-('田中 たろう', 'tanaka@example.com', 1),
-('佐藤 はなこ', 'sato@example.com', 1),
-('鈴木 ゆうた', 'suzuki@example.com', 1),
-('高橋 みさき', 'takahashi@example.com', 2),
-('伊藤 けんた', 'ito@example.com', 2),
-('渡辺 あやか', 'watanabe@example.com', 2),
-('山本 りょう', 'yamamoto@example.com', 2),
-('中村 さくら', 'nakamura@example.com', 3),
-('小林 だいき', 'kobayashi@example.com', 4),
-('加藤 まなみ', 'kato@example.com', 5);
+('田中たろう', 'tanaka@example.com', 1, 25, 1),
+('佐藤はなこ', 'sato@example.com', 1, 28, 2),
+('鈴木ゆうた', 'suzuki@example.com', 1, 32, 1),
+('高橋みさき', 'takahashi@example.com', 2, 24, 2),
+('伊藤けんた', 'ito@example.com', 2, 35, 1),
+('渡辺あやか', 'watanabe@example.com', 2, 27, 2),
+('山本りょう', 'yamamoto@example.com', 2, 30, 1),
+('中村さくら', 'nakamura@example.com', 3, 26, 2),
+('小林だいき', 'kobayashi@example.com', 4, 29, 1),
+('加藤まなみ', 'kato@example.com', 5, 23, 2);
 
-Q3-3
+/*Q3-3*/
 INSERT INTO reports (person_id, content)
 VALUES
 (9, '今日は営業活動を行い新規顧客との商談を進めました。'),
@@ -41,7 +41,7 @@ VALUES
 (17, '採用候補者の書類を確認して面接日程を調整しました。'),
 (18, '社内ネットワークの接続状況を確認して設定を見直しました。');
 
-Q4
+/*Q4*/
 UPDATE people SET department_id = 1 WHERE person_id = 1;
 
 UPDATE people SET department_id = 2 WHERE person_id = 2;
@@ -52,5 +52,5 @@ UPDATE people SET department_id = 4 WHERE person_id = 6;
 
 UPDATE people SET department_id = 5 WHERE person_id = 8;
 
-Q5
+/*Q5*/
 SELECT name, age FROM people WHERE gender = 1 ORDER BY age DESC;
